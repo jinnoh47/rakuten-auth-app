@@ -10,28 +10,30 @@ export default function SignIn({ onLogin }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
     try {
       const res = await signin({ email, password });
-      // 토큰을 상위 컴포넌트(App)에 전달
       onLogin(res.data.access_token);
-      // 프로필 페이지로 이동
       navigate("/profile");
     } catch (err: any) {
       setError(err.response?.data?.detail || "Sign in failed");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: "80px auto", padding: 24 }}>
-      <h1>Sign In</h1>
+    <div style={{ maxWidth: 380, margin: "60px auto", padding: 24 }}>
+      <h2>Sign In</h2>
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: 16 }}>
+        <div style={{ marginBottom: 14 }}>
           <label>Email</label>
           <input
             type="email"
@@ -41,7 +43,7 @@ export default function SignIn({ onLogin }: Props) {
             style={{ display: "block", width: "100%", padding: 8, marginTop: 4 }}
           />
         </div>
-        <div style={{ marginBottom: 16 }}>
+        <div style={{ marginBottom: 14 }}>
           <label>Password</label>
           <input
             type="password"
@@ -51,10 +53,12 @@ export default function SignIn({ onLogin }: Props) {
             style={{ display: "block", width: "100%", padding: 8, marginTop: 4 }}
           />
         </div>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        <button type="submit" style={{ padding: "8px 24px" }}>Sign In</button>
+        {error && <p style={{ color: "crimson", fontSize: 14 }}>{error}</p>}
+        <button type="submit" disabled={loading} style={{ padding: "8px 20px" }}>
+          {loading ? "Signing in..." : "Sign In"}
+        </button>
       </form>
-      <p style={{ marginTop: 16 }}>
+      <p style={{ marginTop: 14, fontSize: 14 }}>
         Don't have an account? <Link to="/signup">Sign Up</Link>
       </p>
     </div>

@@ -12,16 +12,15 @@ export default function Profile({ token, onLogout }: Props) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // 페이지 열릴 때 자동으로 유저 정보 조회
     getMe(token)
       .then((res) => setUser(res.data))
       .catch(() => setError("Failed to load profile"));
   }, [token]);
 
   return (
-    <div style={{ maxWidth: 400, margin: "80px auto", padding: 24 }}>
-      <h1>Profile</h1>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+    <div style={{ maxWidth: 380, margin: "60px auto", padding: 24 }}>
+      <h2>Profile</h2>
+      {error && <p style={{ color: "crimson", fontSize: 14 }}>{error}</p>}
       {user ? (
         <div>
           <p><strong>ID:</strong> {user.id}</p>
@@ -30,7 +29,7 @@ export default function Profile({ token, onLogout }: Props) {
       ) : (
         <p>Loading...</p>
       )}
-      <button onClick={onLogout} style={{ marginTop: 24, padding: "8px 24px" }}>
+      <button onClick={onLogout} style={{ marginTop: 20, padding: "8px 20px" }}>
         Sign Out
       </button>
     </div>
