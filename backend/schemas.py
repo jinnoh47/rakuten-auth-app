@@ -1,4 +1,5 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field,field_validator
+import re
 
 
 # Kept separate from SignInRequest intentionally —
@@ -6,6 +7,15 @@ from pydantic import BaseModel, Field
 class SignUpRequest(BaseModel):
     email: str
     password: str = Field(..., min_length=8)
+
+    @field_validator("password")
+    @classmethod
+    def check_complexity(cls, v):
+        if not re.search(r"[A-Z]", v):
+            raise ValueError("Password needs at least one uppercase letter")
+        if not re.search(r"[0-9]", v):
+            raise ValueError("Password needs at least one number")
+        return v
 
 
 class SignInRequest(BaseModel):
