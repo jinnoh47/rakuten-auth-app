@@ -7,6 +7,8 @@ interface Props {
   onLogout: () => void;
 }
 
+// Protected profile page — fetches user data on mount, sign out clears token
+
 export default function Profile({ token, onLogout }: Props) {
   const [user, setUser] = useState<UserResponse | null>(null);
   const [error, setError] = useState("");

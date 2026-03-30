@@ -12,6 +12,8 @@ security = HTTPBearer()
 
 
 @router.post("/api/auth/signup", response_model=MessageResponse, status_code=201)
+
+# create new user if exists, return 409 conflict
 def signup(request: SignUpRequest, db: Session = Depends(get_db)):
     email = request.email.lower().strip()
 
@@ -28,7 +30,9 @@ def signup(request: SignUpRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/api/auth/signin", response_model=TokenResponse)
+#Verify credentials and return JWT. Same error for wrong email or password.
 def signin(request: SignInRequest, db: Session = Depends(get_db)):
+    
     # Use same error message for both cases to avoid leaking whether email exists
     user = db.query(User).filter(User.email == request.email.lower().strip()).first()
     if not user or not verify_password(request.password, user.hashed_password):
@@ -39,6 +43,7 @@ def signin(request: SignInRequest, db: Session = Depends(get_db)):
 
 
 @router.get("/api/me", response_model=UserResponse)
+#Return current user profile. Requires valid JWT in Authorization header.
 def get_me(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db),

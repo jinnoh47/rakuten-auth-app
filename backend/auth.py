@@ -26,6 +26,7 @@ def create_access_token(user_id: int) -> str:
 
 
 def verify_token(token: str) -> int | None:
+    """Decode JWT and return user_id. Returns None if expired, invalid, or malformed."""
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         sub = payload.get("sub")

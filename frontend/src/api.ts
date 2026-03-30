@@ -1,8 +1,11 @@
 import axios from "axios";
 
+// point to the backend server
 const API = axios.create({
   baseURL: "http://localhost:8080",
 });
+
+// Request/response types 
 
 export interface SignUpRequest {
   email: string;
@@ -24,11 +27,15 @@ export interface UserResponse {
   email: string;
 }
 
+// API call functions
+
 export const signup = (data: SignUpRequest) =>
   API.post("/api/auth/signup", data);
 
 export const signin = (data: SignInRequest) =>
   API.post<TokenResponse>("/api/auth/signin", data);
+
+// Attach JWT in Authorization header for protected endpoint
 
 export const getMe = (token: string) =>
   API.get<UserResponse>("/api/me", {

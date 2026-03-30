@@ -5,6 +5,8 @@ interface Props {
   children: React.ReactNode;
 }
 
+
+
 export default function ProtectedRoute({ token, children }: Props) {
   if (!token) {
     // token 없으면 → 로그인 페이지로 강제 이동

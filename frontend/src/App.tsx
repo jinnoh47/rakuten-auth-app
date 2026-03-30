@@ -5,6 +5,8 @@ import SignIn from "./pages/SignIn";
 import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+// Root component — holds JWT in state, routes pages, passes auth callbacks
+
 export default function App() {
   const [token, setToken] = useState<string | null>(null);
 

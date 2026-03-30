@@ -6,6 +6,8 @@ interface Props {
   onLogin: (token: string) => void;
 }
 
+// Sign in form — authenticates user, passes JWT to App via onLogin
+
 export default function SignIn({ onLogin }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

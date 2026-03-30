@@ -2,6 +2,8 @@ import { useState } from "react";
 import { signup } from "../api";
 import { useNavigate, Link } from "react-router-dom";
 
+
+// Sign up form — creates new account, redirects to sign-in on success
 export default function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
